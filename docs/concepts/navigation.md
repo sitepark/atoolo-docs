@@ -16,37 +16,9 @@ This principle can be extended: Information can be stored not only directly on t
 
 The following diagram shows how "Page A.1" is linked in the navigation. There is a primary path (via section A) and two secondary paths (via rubric B and via the microsite section).
 
-```mermaid
-graph TB
-    subgraph "Main Website"
-        H1["Homepage
-          (id:1)"]
-        A["Rubric A
-          (id:2)"]
-        B["Rubric B
-          (id:3)"]
-        A1["Page A.1
-          (id:4)"]
-        B1["Page B.1
-          (id:5)"]
-    end
-
-    subgraph "Microsite"
-        M1["Microsite Homepage
-          (id:6)"]
-        C["Microsite Rubric
-          (id:7)"]
-    end
-
-    A --primary--> H1
-    A1 --primary--> A
-    B --primary--> H1
-    B1 --primary--> B
-    A1 --> B1
-
-    C --primary--> M1
-    A1 --> C
-```
+<figure class="diagram">
+--8<-- "includes/diagrams/concepts/navigation-paths.svg"
+</figure>
 
 ## The P parameter
 

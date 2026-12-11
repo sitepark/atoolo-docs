@@ -1,0 +1,64 @@
+<svg viewBox="0 0 860 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="res-change-title">
+  <title id="res-change-title">Resource change notification. The IES (webnode module) reports published, changed and depublished resources to the website. First it sends GET /api/admin/resource/changes and gets 200 with version 1. Then it posts the changes; the ResourceChangeController dispatches a ResourceChangeMessage to the transport atoolo_channel, which files it in var/spool/&lt;anchor of the channel&gt;/default/, and answers 202 with the number of accepted changes. Later the worker of the channel (messenger:consume) reads its own anchor from the spool and hands the changes to the ResourceChangeHandler, which passes them on, for example to the indexers of the Index Bundle for the Solr index and a GenAI application.</title>
+  <defs>
+    <marker id="res-change-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="res-change-ah-strong" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head dg-strong" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <defs><clipPath id="res-change-ies"><rect x="16" y="70" width="150" height="150" rx="10"/></clipPath></defs>
+  <g class="dg-amber">
+    <rect class="dg-card dg-tone" x="16" y="70" width="150" height="150" rx="10"/>
+    <rect class="dg-solid" x="14" y="68" width="154" height="8" clip-path="url(#res-change-ies)"/>
+  </g>
+  <text class="dg-eyebrow" x="32" y="98">CMS</text>
+  <text class="dg-title" x="32" y="120">IES</text>
+  <text class="dg-sub" x="32" y="138">webnode module</text>
+  <text class="dg-small" x="32" y="168">reports published,</text>
+  <text class="dg-small" x="32" y="185">changed and</text>
+  <text class="dg-small" x="32" y="202">depublished resources</text>
+  <g class="dg-blue"><rect class="dg-frame dg-tone" x="290" y="16" width="554" height="414" rx="14"/></g>
+  <text class="dg-eyebrow dg-blue dg-tone-text" x="306" y="38">WEBSITE · RESOURCE BUNDLE</text>
+  <g class="dg-grey"><rect class="dg-band" x="300" y="50" width="534" height="132" rx="12"/></g>
+  <g class="dg-grey"><rect class="dg-band" x="300" y="194" width="534" height="226" rx="12"/></g>
+  <text class="dg-eyebrow" x="314" y="72">IN THE REQUEST</text>
+  <text class="dg-eyebrow" x="314" y="216">LATER · IN THE WORKER PROCESS</text>
+  <path class="dg-edge" d="M166,100 H308" marker-end="url(#res-change-ah)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round" x="239" y="94" text-anchor="middle">GET</text>
+  <path class="dg-edge dg-dashed" d="M312,122 H170" marker-end="url(#res-change-ah)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round" x="239" y="116" text-anchor="middle">200 · version 1</text>
+  <path class="dg-edge dg-strong" d="M166,144 H308" marker-end="url(#res-change-ah-strong)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round" x="239" y="138" text-anchor="middle">POST changes</text>
+  <path class="dg-edge dg-dashed" d="M312,166 H170" marker-end="url(#res-change-ah)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round" x="239" y="160" text-anchor="middle">202 · accepted: n</text>
+  <rect class="dg-card" x="312" y="84" width="196" height="88" rx="10"/>
+  <text class="dg-small dg-code" x="326" y="108" style="font-weight:700">ResourceChangeController</text>
+  <text class="dg-sub dg-code" x="326" y="128" style="font-size:10px">/api/admin/resource/changes</text>
+  <text class="dg-sub" x="326" y="154">checks the body, answers at once</text>
+  <path class="dg-edge dg-strong" d="M508,128 H636" marker-end="url(#res-change-ah-strong)"/>
+  <text class="dg-label" x="572" y="120" text-anchor="middle">dispatch</text>
+  <text class="dg-sub dg-code" x="572" y="146" text-anchor="middle" style="font-size:9.5px">ResourceChangeMessage</text>
+  <rect class="dg-card dg-accent" x="640" y="84" width="182" height="88" rx="10"/>
+  <g class="dg-icon" style="stroke-width:1.8"><path d="M656,104 h10 l4,4 h14 v14 h-28 z"/></g>
+  <text class="dg-eyebrow" x="692" y="114">TRANSPORT</text>
+  <text class="dg-small dg-code" x="656" y="142" style="font-weight:700">atoolo_channel</text>
+  <text class="dg-sub dg-code" x="656" y="160" style="font-size:9.5px">var/spool/&lt;anchor&gt;/default/</text>
+  <path class="dg-edge dg-strong" d="M731,172 V226" marker-end="url(#res-change-ah-strong)"/>
+  <text class="dg-label" x="722" y="203" text-anchor="end">reads its own anchor</text>
+  <rect class="dg-card" x="640" y="230" width="182" height="76" rx="10"/>
+  <text class="dg-small" x="656" y="254" style="font-weight:700">Worker of the channel</text>
+  <text class="dg-sub dg-code" x="656" y="274">messenger:consume</text>
+  <text class="dg-sub" x="656" y="292">runs in the background</text>
+  <path class="dg-edge dg-strong" d="M640,268 H512" marker-end="url(#res-change-ah-strong)"/>
+  <text class="dg-label" x="574" y="260" text-anchor="middle">handle</text>
+  <rect class="dg-card" x="312" y="230" width="196" height="76" rx="10"/>
+  <text class="dg-small dg-code" x="326" y="256" style="font-weight:700">ResourceChangeHandler</text>
+  <text class="dg-sub dg-code" x="326" y="276" style="font-size:10.5px">handle(ResourceChanges)</text>
+  <text class="dg-sub" x="326" y="294">passes the changes on</text>
+  <path class="dg-edge" d="M360,306 V352" marker-end="url(#res-change-ah)"/>
+  <path class="dg-edge" d="M460,306 V352" marker-end="url(#res-change-ah)"/>
+  <g class="dg-teal"><rect class="dg-card dg-tone" x="312" y="356" width="96" height="40" rx="8"/></g>
+  <text class="dg-small" x="360" y="381" text-anchor="middle" style="font-weight:700">Solr index</text>
+  <g class="dg-purple"><rect class="dg-card dg-tone" x="416" y="356" width="92" height="40" rx="8"/></g>
+  <text class="dg-small" x="462" y="381" text-anchor="middle" style="font-weight:700">GenAI</text>
+  <text class="dg-sub" x="526" y="372">for example the indexers</text>
+  <text class="dg-sub" x="526" y="388">of the Index Bundle</text>
+</svg>

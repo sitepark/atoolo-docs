@@ -1,0 +1,58 @@
+<svg viewBox="0 0 860 464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="url-res-title">
+  <title id="url-res-title">Resolution order of an incoming path. The path is normalized once, centrally: lowercase, trailing slash, encoding and multiple slashes. Then the sections of the manifest are queried in order. 1: if the path is in mappings, the content is delivered with status 200 (FORWARD). 2: if it is in redirects.exact, the redirect is sent. 3: if a rule in redirects.rules matches, the first match wins and the redirect is sent. The mode of the entry sets the status 301, 302, 307 or 308; the target is a path, an article or an external URL. If nothing matches, the answer is 404. Steps 1 and 2 are hash maps where the order is irrelevant, step 3 is an ordered list of rules.</title>
+  <defs>
+    <marker id="url-res-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="url-res-ah-strong" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head dg-strong" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="dg-card" x="40" y="16" width="340" height="44" rx="10"/>
+  <text class="dg-small" x="56" y="43" style="font-weight:700">Incoming path</text>
+  <text class="dg-sub dg-code" x="364" y="43" text-anchor="end">/News/Foo/</text>
+  <path class="dg-edge dg-strong" d="M210,60 V80" marker-end="url(#url-res-ah-strong)"/>
+  <g class="dg-blue"><rect class="dg-card dg-tone" x="40" y="84" width="340" height="58" rx="10"/></g>
+  <text class="dg-small" x="56" y="107" style="font-weight:700">Normalize once, centrally</text>
+  <text class="dg-sub" x="56" y="127">lowercase · trailing slash · encoding · //</text>
+  <text class="dg-sub dg-code" x="364" y="107" text-anchor="end">/news/foo</text>
+  <path class="dg-edge dg-strong" d="M210,142 V164" marker-end="url(#url-res-ah-strong)"/>
+  <rect class="dg-card dg-accent" x="40" y="168" width="340" height="52" rx="10"/>
+  <circle class="dg-solid" cx="66" cy="194" r="12"/>
+  <text class="dg-small dg-on-accent" x="66" y="198" text-anchor="middle" style="font-weight:800">1</text>
+  <text class="dg-small" x="88" y="190" style="font-weight:700">Is the path in mappings?</text>
+  <text class="dg-sub" x="88" y="208">hash map · order irrelevant</text>
+  <rect class="dg-card dg-accent" x="40" y="248" width="340" height="52" rx="10"/>
+  <circle class="dg-solid" cx="66" cy="274" r="12"/>
+  <text class="dg-small dg-on-accent" x="66" y="278" text-anchor="middle" style="font-weight:800">2</text>
+  <text class="dg-small" x="88" y="270" style="font-weight:700">Is it in redirects.exact?</text>
+  <text class="dg-sub" x="88" y="288">hash map · order irrelevant</text>
+  <rect class="dg-card dg-accent" x="40" y="328" width="340" height="52" rx="10"/>
+  <circle class="dg-solid" cx="66" cy="354" r="12"/>
+  <text class="dg-small dg-on-accent" x="66" y="358" text-anchor="middle" style="font-weight:800">3</text>
+  <text class="dg-small" x="88" y="350" style="font-weight:700">Does a rule match?</text>
+  <text class="dg-sub" x="88" y="368">redirects.rules · in order</text>
+  <path class="dg-edge" d="M210,220 V244" marker-end="url(#url-res-ah)"/>
+  <text class="dg-label" x="220" y="236" style="fill:var(--dg-ink)">no</text>
+  <path class="dg-edge" d="M210,300 V324" marker-end="url(#url-res-ah)"/>
+  <text class="dg-label" x="220" y="316" style="fill:var(--dg-ink)">no</text>
+  <path class="dg-edge" d="M210,380 V400" marker-end="url(#url-res-ah)"/>
+  <text class="dg-label" x="220" y="394" style="fill:var(--dg-ink)">no</text>
+  <g class="dg-red"><rect class="dg-card dg-tone" x="40" y="404" width="340" height="44" rx="10"/></g>
+  <text class="dg-small" x="56" y="431" style="font-weight:700">Not found</text>
+  <g class="dg-red"><rect class="dg-solid" x="316" y="416" width="48" height="20" rx="10"/><text class="dg-small dg-code" x="340" y="430" text-anchor="middle" style="fill:var(--dg-surface);font-weight:700">404</text></g>
+  <path class="dg-edge dg-strong" d="M380,194 H496" marker-end="url(#url-res-ah-strong)"/>
+  <text class="dg-label" x="440" y="186" text-anchor="middle" style="fill:var(--dg-ink)">yes</text>
+  <g class="dg-teal"><rect class="dg-card dg-tone" x="500" y="160" width="340" height="68" rx="10"/></g>
+  <text class="dg-small" x="516" y="186" style="font-weight:700">Deliver the content</text>
+  <text class="dg-sub" x="516" y="208">resolved internally, no redirect</text>
+  <g class="dg-teal"><rect class="dg-solid" x="704" y="175" width="120" height="20" rx="10"/><text class="dg-small dg-code" x="764" y="189" text-anchor="middle" style="fill:var(--dg-surface);font-weight:700">200 · FORWARD</text></g>
+  <path class="dg-edge dg-strong" d="M380,274 H496" marker-end="url(#url-res-ah-strong)"/>
+  <text class="dg-label" x="440" y="266" text-anchor="middle" style="fill:var(--dg-ink)">yes</text>
+  <path class="dg-edge dg-strong" d="M380,354 H496" marker-end="url(#url-res-ah-strong)"/>
+  <text class="dg-label" x="440" y="346" text-anchor="middle" style="fill:var(--dg-ink)">yes, first match</text>
+  <g class="dg-amber"><rect class="dg-card dg-tone" x="500" y="248" width="340" height="132" rx="10"/></g>
+  <text class="dg-small" x="516" y="276" style="font-weight:700">Send the redirect</text>
+  <text class="dg-sub" x="516" y="298">the mode of the entry sets the status</text>
+  <g class="dg-amber"><rect class="dg-solid" x="516" y="310" width="44" height="20" rx="10"/><text class="dg-small dg-code" x="538" y="324" text-anchor="middle" style="fill:var(--dg-surface);font-weight:700">301</text></g>
+  <g class="dg-amber"><rect class="dg-solid" x="568" y="310" width="44" height="20" rx="10"/><text class="dg-small dg-code" x="590" y="324" text-anchor="middle" style="fill:var(--dg-surface);font-weight:700">302</text></g>
+  <g class="dg-amber"><rect class="dg-solid" x="620" y="310" width="44" height="20" rx="10"/><text class="dg-small dg-code" x="642" y="324" text-anchor="middle" style="fill:var(--dg-surface);font-weight:700">307</text></g>
+  <g class="dg-amber"><rect class="dg-solid" x="672" y="310" width="44" height="20" rx="10"/><text class="dg-small dg-code" x="694" y="324" text-anchor="middle" style="fill:var(--dg-surface);font-weight:700">308</text></g>
+  <text class="dg-sub" x="516" y="356">target: a path, an article or an external URL</text>
+</svg>

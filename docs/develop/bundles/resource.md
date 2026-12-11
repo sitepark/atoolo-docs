@@ -253,22 +253,9 @@ depublished. The website reacts to it through handlers - the indexers of the
 [Index Bundle](index-bundle.md) bring the changes into the Solr index and into
 a GenAI application, for example.
 
-```mermaid
-sequenceDiagram
-    participant IES as IES (webnode module)
-    participant C as ResourceChangeController
-    participant T as Transport atoolo_channel
-    participant W as Worker of the channel
-    participant H as ResourceChangeHandler
-    IES->>C: GET /api/admin/resource/changes
-    C-->>IES: 200 {"version": 1}
-    IES->>C: POST /api/admin/resource/changes
-    C->>T: dispatch ResourceChangeMessage
-    T->>T: file in var/spool/<anchor of the channel>/default/
-    C-->>IES: 202 {"accepted": 2}
-    W->>T: messenger:consume - reads var/spool/<own anchor>/default/
-    T->>H: handle(ResourceChanges)
-```
+<figure class="diagram">
+--8<-- "includes/diagrams/develop/resource-change-notification.svg"
+</figure>
 
 ### The endpoint
 

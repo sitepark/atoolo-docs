@@ -1,0 +1,60 @@
+<svg viewBox="0 0 860 531" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wa-auth-title">
+  <title id="wa-auth-title">Authentication with a WebAccount. Login: the user sends the credentials to the web server. The web server asks the IES to authenticate the user. The IES checks the credentials, or hands them to an LDAP system, and returns the user data. The web server creates a JWT with the user data and sets it as a cookie with the response. Every request after that carries the cookie: the web server reads the user from the JWT and answers. The IES is not asked.</title>
+  <defs>
+    <marker id="wa-auth-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="wa-auth-ah-strong" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head dg-strong" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <!-- bands -->
+  <g class="dg-grey"><rect class="dg-band" x="10" y="74" width="840" height="271" rx="14"/></g>
+  <g class="dg-grey"><rect class="dg-band" x="10" y="359" width="840" height="162" rx="14"/></g>
+  <text class="dg-eyebrow" style="paint-order:stroke;stroke:color-mix(in srgb, var(--dg-grey) 6%, var(--dg-surface-2));stroke-width:6px;stroke-linejoin:round" x="169" y="96">LOGIN</text>
+  <text class="dg-eyebrow" style="paint-order:stroke;stroke:color-mix(in srgb, var(--dg-grey) 6%, var(--dg-surface-2));stroke-width:6px;stroke-linejoin:round" x="169" y="381">EVERY REQUEST AFTER THAT</text>
+
+  <!-- lanes -->
+  <g class="dg-grey">
+    <rect class="dg-card dg-tone" x="77" y="12" width="160" height="48" rx="10"/>
+    <text class="dg-small" x="157" y="33" text-anchor="middle" style="font-weight:700">User</text>
+    <text class="dg-sub" x="157" y="50" text-anchor="middle" style="font-size:10.5px">in the browser</text>
+  </g>
+  <g class="dg-blue">
+    <rect class="dg-card dg-tone" x="350" y="12" width="160" height="48" rx="10"/>
+    <text class="dg-small" x="430" y="33" text-anchor="middle" style="font-weight:700">Web server</text>
+    <text class="dg-sub" x="430" y="50" text-anchor="middle" style="font-size:10.5px">the website</text>
+  </g>
+  <g class="dg-amber">
+    <rect class="dg-card dg-tone" x="623" y="12" width="160" height="48" rx="10"/>
+    <text class="dg-small" x="703" y="33" text-anchor="middle" style="font-weight:700">IES</text>
+    <text class="dg-sub" x="703" y="50" text-anchor="middle" style="font-size:10.5px">manages the users</text>
+  </g>
+  <g class="dg-edge dg-dashed" style="stroke-width:1">
+    <path d="M157,60 V521"/><path d="M430,60 V521"/><path d="M703,60 V345"/>
+  </g>
+
+  <!-- login -->
+  <path class="dg-edge dg-strong" d="M157,124 H426" marker-end="url(#wa-auth-ah-strong)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round" x="293" y="116" text-anchor="middle">request with credentials</text>
+  <path class="dg-edge dg-strong" d="M430,156 H699" marker-end="url(#wa-auth-ah-strong)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round" x="566" y="148" text-anchor="middle">authenticate the user</text>
+  <rect class="dg-card dg-accent" x="608" y="172" width="190" height="48" rx="8"/>
+  <text class="dg-small" x="703" y="191" text-anchor="middle" style="font-weight:700">Credentials right?</text>
+  <text class="dg-small" x="703" y="208" text-anchor="middle">or an LDAP system decides</text>
+  <path class="dg-edge dg-dashed" d="M703,250 H434" marker-end="url(#wa-auth-ah)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round;fill:var(--dg-ink)" x="566" y="242" text-anchor="middle">user data</text>
+  <rect class="dg-card dg-accent" x="315" y="266" width="230" height="31" rx="8"/>
+  <text class="dg-small" x="430" y="285" text-anchor="middle">creates a JWT with the user data</text>
+  <path class="dg-edge dg-strong" d="M430,327 H161" marker-end="url(#wa-auth-ah-strong)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round" x="293" y="319" text-anchor="middle">response + JWT cookie</text>
+
+  <!-- every request after that -->
+  <path class="dg-edge dg-strong" d="M157,409 H426" marker-end="url(#wa-auth-ah-strong)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round" x="293" y="401" text-anchor="middle">request + JWT cookie</text>
+  <rect class="dg-card dg-accent" x="335" y="425" width="190" height="48" rx="8"/>
+  <text class="dg-small" x="430" y="444" text-anchor="middle" style="font-weight:700">JWT valid?</text>
+  <text class="dg-small" x="430" y="461" text-anchor="middle">identifies the user</text>
+  <path class="dg-edge dg-dashed" d="M430,503 H161" marker-end="url(#wa-auth-ah)"/>
+  <text class="dg-label" style="paint-order:stroke;stroke:var(--dg-surface);stroke-width:5px;stroke-linejoin:round" x="293" y="495" text-anchor="middle">response for this user</text>
+
+  <rect class="dg-frame" x="613" y="405" width="180" height="54" rx="10"/>
+  <text class="dg-small" x="703" y="427" text-anchor="middle" style="font-weight:700">not asked</text>
+  <text class="dg-sub" x="703" y="445" text-anchor="middle">the JWT is enough</text>
+</svg>

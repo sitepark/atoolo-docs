@@ -1,0 +1,39 @@
+<svg viewBox="0 0 860 244" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="md-route-title">
+  <title id="md-route-title">Resolution of media URLs via Symfony routing. An incoming media URL is not delivered by Apache directly but goes through the Symfony routing, which checks whether the URL is still current. If it is, the medium is delivered with status 200. If not, because the slug has changed in the meantime, the request is redirected to the current URL with status 301 or 302.</title>
+  <defs>
+    <marker id="md-route-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="md-route-ah-strong" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-head dg-strong" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <defs><clipPath id="md-route-c1"><rect x="20" y="74" width="170" height="76" rx="10"/></clipPath></defs>
+  <g class="dg-grey">
+    <rect class="dg-card dg-tone" x="20" y="74" width="170" height="76" rx="10"/>
+    <rect class="dg-solid" x="18" y="72" width="174" height="8" clip-path="url(#md-route-c1)"/>
+  </g>
+  <text class="dg-eyebrow" x="36" y="100">REQUEST</text>
+  <text class="dg-small" x="36" y="120" style="font-weight:700">Incoming media URL</text>
+  <text class="dg-sub dg-code" x="36" y="138" style="font-size:10.5px">…/picture.jpg</text>
+  <path class="dg-edge dg-strong" d="M190,112 H226" marker-end="url(#md-route-ah-strong)"/>
+  <defs><clipPath id="md-route-c2"><rect x="230" y="74" width="170" height="76" rx="10"/></clipPath></defs>
+  <g class="dg-blue">
+    <rect class="dg-card dg-tone" x="230" y="74" width="170" height="76" rx="10"/>
+    <rect class="dg-solid" x="228" y="72" width="174" height="8" clip-path="url(#md-route-c2)"/>
+  </g>
+  <text class="dg-eyebrow" x="246" y="100">WEBSITE</text>
+  <text class="dg-small" x="246" y="120" style="font-weight:700">Symfony routing</text>
+  <text class="dg-sub" x="246" y="138">not Apache directly</text>
+  <path class="dg-edge dg-strong" d="M400,112 H436" marker-end="url(#md-route-ah-strong)"/>
+  <polygon class="dg-card dg-accent" points="520,52 604,112 520,172 440,112"/>
+  <text class="dg-small" x="522" y="108" text-anchor="middle" style="font-weight:700">URL still</text>
+  <text class="dg-small" x="522" y="125" text-anchor="middle" style="font-weight:700">current?</text>
+  <path class="dg-edge dg-strong" d="M604,112 H632 V58 H656" marker-end="url(#md-route-ah-strong)"/>
+  <text class="dg-label" x="640" y="92" style="fill:var(--dg-ink)">yes</text>
+  <path class="dg-edge" d="M632,112 V166 H656" marker-end="url(#md-route-ah)"/>
+  <text class="dg-label" x="640" y="142" style="fill:var(--dg-ink)">no</text>
+  <g class="dg-teal"><rect class="dg-card dg-tone" x="660" y="24" width="184" height="68" rx="10"/></g>
+  <text class="dg-small" x="676" y="50" style="font-weight:700">Deliver the medium</text>
+  <g class="dg-teal"><rect class="dg-solid" x="676" y="60" width="48" height="20" rx="10"/><text class="dg-small dg-code" x="700" y="74" text-anchor="middle" style="fill:var(--dg-surface);font-weight:700">200</text></g>
+  <g class="dg-amber"><rect class="dg-card dg-tone" x="660" y="132" width="184" height="68" rx="10"/></g>
+  <text class="dg-small" x="676" y="158" style="font-weight:700">Redirect to the current URL</text>
+  <g class="dg-amber"><rect class="dg-solid" x="676" y="168" width="88" height="20" rx="10"/><text class="dg-small dg-code" x="720" y="182" text-anchor="middle" style="fill:var(--dg-surface);font-weight:700">301 / 302</text></g>
+  <text class="dg-sub" x="430" y="230" text-anchor="middle">An old URL, whose slug has changed in the meantime, is sent on to the current one.</text>
+</svg>

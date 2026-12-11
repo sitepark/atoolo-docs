@@ -134,18 +134,9 @@ The manifest is the data; resolving an incoming path against it is the job of th
 
 Because the manifest exposes several sections, the delivery layer queries them in a defined order. A typical order is:
 
-```mermaid
-flowchart TD
-    R["Incoming path"] --> N["Normalize path
-       (lowercase, trailing slash, encoding)"]
-    N --> EM{"in mappings?"}
-    EM -->|yes| C["Deliver content (200)"]
-    EM -->|no| ER{"in redirects.exact?"}
-    ER -->|yes| RD["Send redirect (301/302)"]
-    ER -->|no| RR{"matches a rule?"}
-    RR -->|yes, first match| RD
-    RR -->|no| E["404"]
-```
+<figure class="diagram">
+--8<-- "includes/diagrams/concepts/url-resolution.svg"
+</figure>
 
 There is a precedence decision behind this order: what wins if a path is matched by both a content mapping and a redirect rule? The common rule is **content mapping beats generic redirect rule** – existing content is delivered rather than redirected. Cases that need a forced redirect (e.g. a legal or deliberate block that must win over existing content) require an explicit priority/force marker and a different ordering.
 

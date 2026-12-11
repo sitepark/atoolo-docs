@@ -70,13 +70,9 @@ And for the scaled variant:
 
 Because a media URL can change (the slug), it cannot be delivered directly by Apache in the general case: it must be checked whether the requested URL is still current. These requests therefore first go through the Symfony routing:
 
-```mermaid
-flowchart TD
-    R["Incoming media URL"] --> S["Symfony routing"]
-    S --> C{"URL still current?"}
-    C -->|yes| D["Deliver medium (200)"]
-    C -->|no| RD["Redirect to current URL (301/302)"]
-```
+<figure class="diagram">
+--8<-- "includes/diagrams/concepts/media-routing.svg"
+</figure>
 
 This way an old variant of a URL – one that has changed in the meantime – is redirected to the current URL, while a current URL delivers the medium directly.
 

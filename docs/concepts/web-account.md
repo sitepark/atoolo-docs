@@ -16,17 +16,9 @@ The WebAccount is a central user account with which users can register and log i
 
 WebAccount users are managed in the IES. If a user wants to authenticate themselves, a request is sent to the web server. The web server does not receive the request and in turn sends a request to the IES to carry out the authentication. The IES checks the access data and returns the user data if authentication is successful. A JWT token containing the user data is then generated on the web server side. This token is stored in a cookie and used for future requests to identify and authenticate the user.
 
-```mermaid
-sequenceDiagram
-    participant User as User
-    participant WebServer as Webserver
-    participant IES as IES
-
-    User->>WebServer: Request with credentials
-    WebServer->>IES: Authenticate user
-    IES-->>WebServer: Return user data
-    WebServer-->>User: Set JWT cookie and return response
-```
+<figure class="diagram">
+--8<-- "includes/diagrams/concepts/web-account/authentication.svg"
+</figure>
 
 Currently, authentication is only possible via user name and password. Other authentication mechanisms are conceivable and can be implemented depending on the project requirements.
 
@@ -72,31 +64,9 @@ In the first phase, the user provides their email address. The web server forwar
 
 In the second phase, the user enters the verification code received via email along with their personal information (first name, last name, password). The web server submits this data to the IES, including the challenge ID from the first phase. The IES validates the code against the challenge ID, checks that the challenge has not expired, and creates the user account if all validations pass. Upon successful registration, the user is automatically assigned predefined roles according to the system configuration. A confirmation email is sent to notify the user of the successful registration.
 
-```mermaid
-sequenceDiagram
-    participant User as User
-    participant WebServer as Webserver
-    participant IES as IES
-    participant EmailSystem as Email System
-
-    User->>WebServer: Enter email address
-    WebServer->>IES: Start registration (GraphQL)
-    IES->>IES: Generate challenge ID & code
-    IES->>EmailSystem: Send verification code
-    EmailSystem-->>User: Email with code
-    IES-->>WebServer: Return challenge ID & expiration
-
-    Note over User,EmailSystem: User receives code via email
-
-    User->>WebServer: Enter code, personal data & password
-    WebServer->>IES: Finish registration (GraphQL)
-    IES->>IES: Validate code & challenge ID
-    IES->>IES: Create user account with roles
-    IES->>EmailSystem: Send confirmation email
-    EmailSystem-->>User: Registration successful
-    IES-->>WebServer: Return user ID & email
-    WebServer-->>User: Registration complete
-```
+<figure class="diagram">
+--8<-- "includes/diagrams/concepts/web-account/registration.svg"
+</figure>
 
 ### Security Aspects
 
@@ -138,31 +108,9 @@ In the first phase, the user provides their username (typically the email addres
 
 In the second phase, the user enters the verification code received via email along with their new password. The web server submits this data to the IES, including the challenge ID from the first phase. The IES validates the code against the challenge ID, checks that the challenge has not expired, and updates the user's password if all validations pass. A confirmation email is sent to notify the user that the password has been successfully changed.
 
-```mermaid
-sequenceDiagram
-    participant User as User
-    participant WebServer as Webserver
-    participant IES as IES
-    participant EmailSystem as Email System
-
-    User->>WebServer: Enter username
-    WebServer->>IES: Start password recovery (GraphQL)
-    IES->>IES: Generate challenge ID & code
-    IES->>EmailSystem: Send verification code
-    EmailSystem-->>User: Email with code
-    IES-->>WebServer: Return challenge ID & expiration
-
-    Note over User,EmailSystem: User receives code via email
-
-    User->>WebServer: Enter code & new password
-    WebServer->>IES: Finish password recovery (GraphQL)
-    IES->>IES: Validate code & challenge ID
-    IES->>IES: Update password
-    IES->>EmailSystem: Send confirmation email
-    EmailSystem-->>User: Password changed successfully
-    IES-->>WebServer: Success response
-    WebServer-->>User: Password recovery complete
-```
+<figure class="diagram">
+--8<-- "includes/diagrams/concepts/web-account/password-recovery.svg"
+</figure>
 
 ### Security Aspects
 
