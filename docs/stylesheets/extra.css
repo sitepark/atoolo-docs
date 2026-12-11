@@ -44,3 +44,202 @@ https://mkdocs-material.github.io/examples/page-status/
 .md-header__button {
     outline-color: var(--md-primary-bg-color);
 }
+
+/*
+Diagrams and infographics: hand-made inline SVGs from includes/diagrams/,
+embedded via snippets so they follow the light/dark palette toggle.
+*/
+.md-typeset figure.diagram {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 1.75em 0;
+    overflow-x: auto;
+}
+
+.diagram {
+    --dg-accent: #fbba00;
+    --dg-on-accent: #1d1d1b;
+    --dg-ink: var(--md-default-fg-color);
+    --dg-muted: var(--md-default-fg-color--light);
+    --dg-line: var(--md-default-fg-color--lighter);
+    --dg-surface: var(--md-default-bg-color);
+    --dg-surface-2: var(--md-code-bg-color);
+    --dg-shadow: rgb(0 0 0 / 0.08);
+    /* one tone per project layer */
+    --dg-fw: #6b6b69;
+    --dg-sk: #e0a500;
+    --dg-pm: #1f9d8b;
+    --dg-kp: #3f7fd9;
+}
+
+[data-md-color-scheme="slate"] .diagram {
+    --dg-shadow: rgb(0 0 0 / 0.35);
+    --dg-fw: #a8a8a4;
+    --dg-sk: #fbba00;
+    --dg-pm: #3cc4b0;
+    --dg-kp: #74a6f2;
+}
+
+.diagram svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+    margin: 0 auto;
+    font-family: var(--md-text-font-family, inherit);
+}
+
+.diagram text {
+    fill: var(--dg-ink);
+    font-size: 13px;
+}
+
+/* tones */
+.dg-fw { --tone: var(--dg-fw); }
+.dg-sk { --tone: var(--dg-sk); }
+.dg-pm { --tone: var(--dg-pm); }
+.dg-kp { --tone: var(--dg-kp); }
+.dg-ac { --tone: var(--dg-accent); }
+
+/* shapes */
+.dg-card {
+    fill: var(--dg-surface);
+    stroke: var(--dg-line);
+    stroke-width: 1.25;
+    filter: drop-shadow(0 2px 4px var(--dg-shadow));
+}
+
+.dg-card.dg-accent {
+    fill: color-mix(in srgb, var(--dg-accent) 16%, var(--dg-surface));
+    stroke: var(--dg-accent);
+    stroke-width: 2;
+}
+
+.dg-card.dg-tone {
+    fill: color-mix(in srgb, var(--tone) 11%, var(--dg-surface));
+    stroke: var(--tone);
+    stroke-width: 1.5;
+}
+
+.dg-soft { fill: var(--dg-surface-2); stroke: none; }
+.dg-tint { fill: color-mix(in srgb, var(--tone, var(--dg-accent)) 22%, var(--dg-surface)); }
+.dg-solid { fill: var(--tone, var(--dg-accent)); stroke: none; }
+.dg-frame { fill: none; stroke: var(--dg-line); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.dg-frame.dg-tone { stroke: var(--tone); }
+.dg-track { fill: none; stroke: var(--dg-line); stroke-width: 3; stroke-linecap: round; }
+
+/* edges */
+.dg-edge { fill: none; stroke: var(--dg-muted); stroke-width: 1.75; }
+.dg-edge.dg-strong { stroke: var(--dg-accent); stroke-width: 2.75; }
+.dg-edge.dg-dashed { stroke-dasharray: 6 4; }
+.dg-head { fill: var(--dg-muted); stroke: none; }
+.dg-head.dg-strong { fill: var(--dg-accent); }
+.dg-head.dg-hollow { fill: var(--dg-surface); stroke: var(--dg-muted); stroke-width: 1.5; }
+.dg-head.dg-open { fill: none; stroke: var(--dg-muted); stroke-width: 1.5; }
+
+/* icons */
+.dg-icon { fill: none; stroke: var(--dg-ink); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.dg-icon-fill { fill: var(--dg-ink); stroke: none; }
+.diagram .dg-gear { fill: none; stroke: var(--dg-on-accent); }
+
+/* text */
+.diagram .dg-title { font-size: 15px; font-weight: 700; }
+.diagram .dg-sub { fill: var(--dg-muted); font-size: 12px; }
+.diagram .dg-small { font-size: 11.5px; }
+.diagram .dg-label { fill: var(--dg-muted); font-size: 11.5px; font-weight: 600; }
+.diagram .dg-eyebrow { fill: var(--dg-muted); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; }
+.diagram .dg-code { font-family: var(--md-code-font-family, monospace); }
+.diagram .dg-on-accent { fill: var(--dg-on-accent); }
+.diagram .dg-big { font-size: 30px; font-weight: 700; }
+
+/* additional tones named by color, plus a red one for urgent and failed states */
+.diagram {
+    --dg-grey: var(--dg-fw);
+    --dg-amber: var(--dg-sk);
+    --dg-teal: var(--dg-pm);
+    --dg-blue: var(--dg-kp);
+    --dg-red: #d64545;
+}
+
+[data-md-color-scheme="slate"] .diagram {
+    --dg-red: #f07b7b;
+}
+
+.dg-grey { --tone: var(--dg-grey); }
+.dg-amber { --tone: var(--dg-amber); }
+.dg-teal { --tone: var(--dg-teal); }
+.dg-blue { --tone: var(--dg-blue); }
+.dg-red { --tone: var(--dg-red); }
+
+/* text in the tone of its group */
+.diagram .dg-tone-text { fill: var(--tone); font-weight: 700; }
+
+/* purple tone */
+.diagram { --dg-purple: #8a5cd6; }
+[data-md-color-scheme="slate"] .diagram { --dg-purple: #b293f0; }
+.dg-purple { --tone: var(--dg-purple); }
+
+/*
+External links: everything opened in a new window ({target="_blank"}) gets a
+small "open in new" icon after it. The icon is a mask, so it takes the link
+color in both palettes.
+*/
+.md-typeset a[target="_blank"]::after {
+    content: "";
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-left: 0.2em;
+    vertical-align: -0.05em;
+    background-color: currentColor;
+    -webkit-mask: var(--external-link-icon) no-repeat center / contain;
+    mask: var(--external-link-icon) no-repeat center / contain;
+}
+
+:root {
+    --external-link-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>');
+}
+
+/*
+Maps: zones, groups, chips and links.
+*/
+.diagram .dg-zone { fill: var(--dg-surface-2); stroke: none; }
+.diagram .dg-group { fill: color-mix(in srgb, var(--tone) 9%, var(--dg-surface)); stroke: color-mix(in srgb, var(--tone) 35%, transparent); stroke-width: 1; }
+.diagram .dg-core { fill: var(--dg-surface); stroke: color-mix(in srgb, var(--tone) 55%, transparent); stroke-width: 1.25; }
+.diagram .dg-chip { stroke: color-mix(in srgb, var(--tone) 60%, var(--dg-line)); filter: none; }
+.diagram .dg-soft2 { fill: var(--dg-surface-2); filter: none; }
+.diagram .dg-ghost { filter: none; opacity: 0.55; }
+.diagram .dg-badge { fill: var(--dg-muted); font-size: 9.5px; font-weight: 700; }
+.diagram .dg-strongtext { font-weight: 700; }
+.diagram .dg-zoom { fill: var(--dg-accent); stroke: none; }
+.diagram .dg-zoomtext { fill: var(--dg-on-accent); font-size: 11px; font-weight: 800; }
+
+/* links inside diagrams: no theme link styling, the shapes show it */
+.diagram a { cursor: pointer; }
+.md-typeset .diagram a,
+.diagram a text { text-decoration: none; font-style: normal; }
+.diagram a .dg-card,
+.diagram a .dg-tint,
+.diagram a .dg-zoom { transition: stroke 0.15s, stroke-width 0.15s, fill 0.15s; }
+.diagram a:hover .dg-card,
+.diagram a:focus-visible .dg-card { stroke: var(--dg-accent); stroke-width: 2.25; }
+.diagram a:hover .dg-zoom { fill: var(--dg-ink); }
+.diagram a:hover .dg-zoomtext { fill: var(--dg-surface); }
+.diagram a:hover text.dg-title,
+.diagram a:hover text.dg-small,
+.diagram a:hover text.dg-eyebrow,
+.diagram a:hover text.dg-label,
+.diagram a:hover text.dg-sub { text-decoration: underline; }
+.md-typeset .diagram a[target="_blank"]::after { content: none; }
+.diagram .dg-boundary { fill: none; stroke: var(--dg-accent); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.diagram .dg-halo { paint-order: stroke; stroke: var(--dg-surface-2); stroke-width: 5px; stroke-linejoin: round; }
+
+/* journey line: a metro-style route with stations */
+.diagram .dg-band { fill: color-mix(in srgb, var(--tone) 6%, var(--dg-surface-2)); stroke: none; }
+.diagram .dg-metro { fill: none; stroke: var(--dg-accent); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.diagram .dg-metro-casing { fill: none; stroke: var(--dg-surface); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.diagram .dg-metro-loop { fill: none; stroke: var(--dg-accent); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.diagram .dg-station { fill: var(--dg-surface); stroke: var(--tone); stroke-width: 5; }
+.diagram .dg-stationtext { font-size: 14px; font-weight: 800; }
+.diagram a:hover .dg-station { fill: var(--dg-accent); }

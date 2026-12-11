@@ -114,6 +114,7 @@ favicon = "images/favicon.ico"
 logo = "images/favicon.ico"
 features = [
   "navigation.indexes",
+  "toc.integrate",
   "content.code.copy",
   "content.code.select",
   "content.code.annotate",
