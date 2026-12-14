@@ -360,6 +360,7 @@ input FinishPasswordRecoveryInput {
 union FinishPasswordRecoveryResultType =
     FinishPasswordRecoveryResult
   | PasswordRejectedError
+  | CodeVerificationFailedError
 
 type FinishPasswordRecoveryResult {
   recovered: Boolean!
@@ -380,6 +381,18 @@ enum PasswordRuleViolation {
   EQUALS_LOGIN
   EQUALS_CURRENT_PASSWORD
 }
+
+type CodeVerificationFailedError {
+  message: String!
+  reason: CodeVerificationFailureReason!
+}
+
+enum CodeVerificationFailureReason {
+  INVALID_CODE
+  LOCKED
+  EXPIRED
+  NOT_FOUND
+}
 ```
 
 The mutation returns a union type that can be either:
@@ -387,7 +400,16 @@ The mutation returns a union type that can be either:
 - `FinishPasswordRecoveryResult`: The password was changed.
 - `PasswordRejectedError`: The new password breaks the [password rules](#webaccountpasswordrules). Nothing was stored. `violations` lists every broken rule, so the form can show all of them at once. The code stays valid: the user can enter another password and submit it with the same `challengeId` and `code`.
 
-A wrong or expired code is reported as a GraphQL error (`Code verification failed`), as before.
+- `CodeVerificationFailedError`: The code was not accepted. Nothing was stored. `reason` says whether the user can try again:
+
+| `reason`       | Meaning                                                                                 | What the form should do                                          |
+| -------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `INVALID_CODE` | The code is wrong; further attempts are allowed.                                        | Let the user enter the code again.                               |
+| `LOCKED`       | Too many wrong codes: every code is refused, the right one too, until the code expires. | Start the recovery again with `webAccountStartPasswordRecovery`. |
+| `EXPIRED`      | The code has expired.                                                                   | Start the recovery again.                                        |
+| `NOT_FOUND`    | The code is unknown, e.g. already used, expired and removed, or of another user.        | Start the recovery again.                                        |
+
+A reason that the bundle does not know yet is reported as `NOT_FOUND`.
 
 **Example:**
 
@@ -409,6 +431,10 @@ mutation {
     ... on PasswordRejectedError {
       message
       violations
+    }
+    ... on CodeVerificationFailedError {
+      message
+      reason
     }
   }
 }
@@ -436,6 +462,20 @@ mutation {
       "__typename": "PasswordRejectedError",
       "message": "The new password breaks password rules: [TOO_SHORT, TOO_FEW_DIGITS]",
       "violations": ["TOO_SHORT", "TOO_FEW_DIGITS"]
+    }
+  }
+}
+```
+
+**Error Response (Code Not Accepted):**
+
+```json
+{
+  "data": {
+    "webAccountFinishPasswordRecovery": {
+      "__typename": "CodeVerificationFailedError",
+      "message": "Code verification failed",
+      "reason": "INVALID_CODE"
     }
   }
 }
