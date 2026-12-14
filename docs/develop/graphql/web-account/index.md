@@ -357,10 +357,37 @@ input FinishPasswordRecoveryInput {
 **Output:**
 
 ```graphql
-Boolean!
+union FinishPasswordRecoveryResultType =
+    FinishPasswordRecoveryResult
+  | PasswordRejectedError
+
+type FinishPasswordRecoveryResult {
+  recovered: Boolean!
+}
+
+type PasswordRejectedError {
+  message: String!
+  violations: [PasswordRuleViolation!]!
+}
+
+enum PasswordRuleViolation {
+  TOO_SHORT
+  TOO_FEW_UPPERCASE
+  TOO_FEW_LOWERCASE
+  TOO_FEW_DIGITS
+  TOO_FEW_SPECIAL
+  PATTERN_MISMATCH
+  EQUALS_LOGIN
+  EQUALS_CURRENT_PASSWORD
+}
 ```
 
-The mutation returns `true` if the password was successfully updated, or throws an error if the recovery fails.
+The mutation returns a union type that can be either:
+
+- `FinishPasswordRecoveryResult`: The password was changed.
+- `PasswordRejectedError`: The new password breaks the [password rules](#webaccountpasswordrules). Nothing was stored. `violations` lists every broken rule, so the form can show all of them at once. The code stays valid: the user can enter another password and submit it with the same `challengeId` and `code`.
+
+A wrong or expired code is reported as a GraphQL error (`Code verification failed`), as before.
 
 **Example:**
 
@@ -372,9 +399,88 @@ mutation {
       lang: "en"
       challengeId: "660e8400-e29b-41d4-a716-446655440001"
       code: 654321
-      newPassword: "NewSecurePassword456!"
+      newPassword: "correct horse battery staple"
     }
-  )
+  ) {
+    __typename
+    ... on FinishPasswordRecoveryResult {
+      recovered
+    }
+    ... on PasswordRejectedError {
+      message
+      violations
+    }
+  }
+}
+```
+
+**Successful Response:**
+
+```json
+{
+  "data": {
+    "webAccountFinishPasswordRecovery": {
+      "__typename": "FinishPasswordRecoveryResult",
+      "recovered": true
+    }
+  }
+}
+```
+
+**Error Response (Password Rejected):**
+
+```json
+{
+  "data": {
+    "webAccountFinishPasswordRecovery": {
+      "__typename": "PasswordRejectedError",
+      "message": "The new password breaks password rules: [TOO_SHORT, TOO_FEW_DIGITS]",
+      "violations": ["TOO_SHORT", "TOO_FEW_DIGITS"]
+    }
+  }
+}
+```
+
+### webAccountPasswordRules
+
+Returns the rules every new password must follow, as configured in the IES. Forms use them to show the requirements up front (e.g. "at least 15 characters") and to check a password before submitting it. The query needs no login.
+
+**Output:**
+
+```graphql
+type PasswordRules {
+  minLength: Int!
+  minUppercase: Int!
+  minLowercase: Int!
+  minDigits: Int!
+  minSpecial: Int!
+  pattern: String
+  patternText: String
+}
+```
+
+- `minLength`: Minimum number of characters. Without a setting the IES requires 15, or 8 if the installation enforces a second factor for every user.
+- `minUppercase`, `minLowercase`: Minimum number of upper and lower case letters.
+- `minDigits`: Minimum number of digits (0-9 and digits of other scripts).
+- `minSpecial`: Minimum number of characters that are neither a letter nor a digit, e.g. `?`, `-` or a space.
+- `pattern`: Deprecated. A regular expression the whole password must match, if configured.
+- `patternText`: Deprecated. Explains `pattern` to the user.
+
+A `min*` value of `0` means the character class is not required. Two rules always apply and are not part of the result: the password must not equal the login (ignoring case), and a changed password must differ from the current one. The IES checks every rule again when the password is submitted, so a check in the form only saves a round trip.
+
+**Example:**
+
+```graphql
+query {
+  webAccountPasswordRules {
+    minLength
+    minUppercase
+    minLowercase
+    minDigits
+    minSpecial
+    pattern
+    patternText
+  }
 }
 ```
 
@@ -383,7 +489,15 @@ mutation {
 ```json
 {
   "data": {
-    "webAccountFinishPasswordRecovery": true
+    "webAccountPasswordRules": {
+      "minLength": 15,
+      "minUppercase": 0,
+      "minLowercase": 0,
+      "minDigits": 0,
+      "minSpecial": 0,
+      "pattern": null,
+      "patternText": null
+    }
   }
 }
 ```
