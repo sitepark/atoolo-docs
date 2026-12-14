@@ -134,7 +134,7 @@ The password recovery process handles several error scenarios:
 
 - **Expired Challenge**: If the challenge has expired before the user completes the recovery process, the code becomes invalid and a new recovery request must be initiated.
 
-- **Invalid Password**: The new password must meet the system's password requirements (minimum length, complexity rules, etc.). If the password does not meet these requirements, the recovery fails with appropriate validation errors.
+- **Invalid Password**: The new password must meet the password rules of the IES (minimum length and, if configured, minimum numbers of upper and lower case letters, digits and special characters; it must never equal the login). If it does not, nothing is stored and the response lists every broken rule. The verification code stays valid, so the user can choose another password without restarting the process. Websites can read the rules in advance to show them in the form.
 
 - **General Recovery Failures**: If the recovery process fails for any other reason (system errors, communication issues), appropriate error messages are provided to guide the user.
 
